@@ -1,0 +1,28 @@
+<idea-plugin>
+    <id>com.github.xsen.VimHooks</id>
+    <name>VimHooks</name>
+    <vendor url="https://github.com/xsen">xsen</vendor>
+
+    <description><![CDATA[
+    Allows executing bash scripts on Vim mode changes in IdeaVIM.<br>
+    Configure hooks in your <code>~/.ideavimrc</code> like so:<br>
+    <pre>
+    set leave_insert_mode=/path/to/your/script_on_leave_insert.sh
+    set enter_insert_mode=/path/to/your/script_on_enter_insert.sh
+    set leave_normal_mode=/path/to/your/script_on_leave_normal.sh
+    set enter_normal_mode=/path/to/your/script_on_enter_normal.sh
+    set leave_visual_mode=/path/to/your/script_on_leave_visual.sh
+    set enter_visual_mode=/path/to/your/script_on_enter_visual.sh
+    </pre>
+    The script will be executed asynchronously.
+    ]]></description>
+
+    <version>0.0.1</version>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>IdeaVIM</depends>
+
+    <extensions defaultExtensionNs="IdeaVIM">
+        <vimExtension implementation="com.github.xsen.vimhooks.VimHooksExtension" name="vim-hooks"/>
+    </extensions>
+</idea-plugin>
